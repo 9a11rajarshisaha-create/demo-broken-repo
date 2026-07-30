@@ -1,3 +1,3 @@
 def process_payload(data):
-    # BUG: accesses "state" directly but the test passes "status"
-    return f"Processed: {data['state']}"
+    status = data.get("status") or data.get("state") or "unknown"
+    return f"Processed: {status}"
